@@ -1,0 +1,175 @@
+:root {
+    --notion-bg: #ffffff;
+    --notion-sidebar: #f7f7f5;
+    --notion-text: #37352f;
+    --notion-gray: #9b9a97;
+    --notion-hover: #efefef;
+    --notion-border: #e9e9e7;
+    --notion-input-bg: rgba(255, 255, 255, 0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --notion-bg: #191919;
+        --notion-sidebar: #202020;
+        --notion-text: #d3d3d3;
+        --notion-gray: #9b9a97;
+        --notion-hover: #2f2f2f;
+        --notion-border: #2f2f2f;
+        --notion-input-bg: rgba(255, 255, 255, 0.05);
+    }
+}
+
+.sidebar a {
+    color: var(--notion-text) !important;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";
+    color: var(--notion-text);
+    background-color: var(--notion-bg);
+    -webkit-font-smoothing: antialiased;
+}
+
+.sidebar {
+    background-color: var(--notion-sidebar);
+    height: 100vh;
+    border-right: 1px solid var(--notion-border);
+    padding: 20px;
+    position: fixed;
+    width: 240px;
+    top: 0;
+    left: 0;
+}
+
+.main-content {
+    margin-left: 240px;
+    padding: 40px 96px;
+    max-width: 900px;
+}
+
+.page-icon {
+    font-size: 78px;
+    margin-top: -40px;
+    margin-bottom: 20px;
+}
+
+.page-title {
+    font-weight: 700;
+    font-size: 40px;
+    margin-bottom: 30px;
+    border: none;
+    outline: none;
+    width: 100%;
+}
+
+.task-item {
+    padding: 8px 0;
+    display: flex;
+    align-items: center;
+    border-radius: 3px;
+    transition: background-color 0.1s;
+    min-height: 40px;
+}
+
+.task-item:hover {
+    background-color: var(--notion-hover);
+}
+
+.task-actions {
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.task-item:hover .task-actions {
+    opacity: 1;
+}
+
+.task-checkbox-visual {
+    color: var(--notion-gray);
+    margin-right: 12px;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+}
+
+.task-content {
+    flex-grow: 1;
+    font-size: 16px;
+    color: var(--notion-text);
+}
+
+.add-task-form {
+    margin-top: 10px;
+    color: var(--notion-gray);
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+    cursor: text;
+    background-color: var(--notion-input-bg);
+    border: 1px solid var(--notion-border);
+    border-radius: 4px;
+}
+
+.add-task-form:hover {
+    background-color: var(--notion-hover);
+    border-radius: 3px;
+}
+
+.add-task-input {
+    border: none;
+    outline: none;
+    font-size: 16px;
+    width: 100%;
+    background: transparent;
+    color: var(--notion-text);
+    margin-left: 10px;
+}
+
+.add-task-input::placeholder {
+    color: var(--notion-gray);
+    opacity: 1;
+}
+
+.btn-icon {
+    border: none;
+    background: transparent;
+    color: var(--notion-gray);
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: all 0.1s;
+    font-size: 0.9rem;
+}
+
+.btn-icon:hover {
+    background: var(--notion-border);
+    color: var(--notion-text);
+}
+
+.text-muted-notion {
+    color: var(--notion-gray);
+}
+
+.edit-task-input {
+    color: var(--notion-text) !important;
+}
+
+.edit-task-input:focus {
+    color: var(--notion-text) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    .btn-dark {
+        background-color: #ffffff;
+        color: #000000;
+        border-color: #ffffff;
+    }
+
+    .btn-dark:hover {
+        background-color: #e0e0e0;
+        border-color: #e0e0e0;
+        color: #000000;
+    }
+}

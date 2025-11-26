@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista delle Attività</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/bootstrap-icons.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="sidebar d-none d-md-block">
+        <div class="d-flex align-items-center mb-3 ps-2">
+            <span class="me-2 text-muted-notion"><i class="bi bi-person-circle"></i></span> <strong>Spazio
+                Personale</strong>
+        </div>
+        <div class="list-group list-group-flush">
+            <a href="#" class="list-group-item list-group-item-action bg-transparent border-0 px-2 fw-bold">
+                <span class="me-2"><i class="bi bi-check2-square"></i></span> Attività
+            </a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="page-icon"><i class="bi bi-check2-square"></i></div>
+        <h1 class="page-title">Le mie Attività</h1>
+
+        <div class="task-list mb-2">
+            {% if tasks %}
+            {% for task in tasks %}
+            <div class="task-item group">
+                <div class="task-checkbox-visual">
+                    <i class="bi bi-square"></i>
+                </div>
+                <a href="{{ url_for('edit', task_id=task[0]) }}" class="task-content text-decoration-none">
+                    {{ task[1] }}
+                </a>
+                <div class="task-actions ms-2">
+                    <a href="{{ url_for('edit', task_id=task[0]) }}" class="btn-icon" title="Modifica"><i
+                            class="bi bi-pencil"></i></a>
+                    <form action="{{ url_for('delete', task_id=task[0]) }}" method="POST" class="d-inline">
+                        <button type="submit" class="btn-icon" title="Elimina"><i class="bi bi-trash"></i></button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="text-center py-5 text-muted-notion">
+                <div class="mb-3" style="font-size: 3rem; opacity: 0.3;"><i class="bi bi-inbox"></i></div>
+                <p>Nessuna attività presente.</p>
+                <p class="small">Scrivi qui sotto per iniziare!</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="add-task-form p-2" onclick="document.querySelector('.add-task-input').focus()">
+            <span class="me-2 ms-1 text-muted-notion"><i class="bi bi-plus-lg"></i></span>
+            <form action="/add" method="POST" class="w-100">
+                <input type="text" name="task" class="add-task-input ms-0"
+                    placeholder="Scrivi una nuova attività e premi Invio..." autocomplete="off">
+            </form>
+        </div>
+    </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+</body>
+
+</html>
